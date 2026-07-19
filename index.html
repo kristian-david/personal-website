@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- EDIT: your page title (shown in the browser tab) -->
+  <title>Kristian Santos</title>
+  <!-- EDIT: short description used by search engines / link previews -->
+  <meta name="description" content="Kristian Santos — XR Developer & Researcher working in human–computer interaction and spatial computing." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Soft colour blobs behind the frosted glass (kept very light for a white look) -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+  </div>
+
+  <div class="layout">
+    <!-- LEFT: profile photo + contact links (moves to top on mobile) -->
+    <aside class="sidebar">
+      <div class="glass profile-card">
+        <img id="profile-photo" class="profile-photo" src="" alt="" />
+        <nav id="profile-links" class="profile-links" aria-label="Contact links"></nav>
+      </div>
+    </aside>
+
+    <!-- RIGHT: name, bio, news, publications, education -->
+    <main class="content">
+      <header class="intro">
+        <h1 id="intro-name" class="intro-name"></h1>
+        <p id="intro-role" class="intro-role"></p>
+        <div id="intro-bio" class="intro-bio"></div>
+      </header>
+
+      <section class="section" aria-labelledby="news-heading">
+        <h2 id="news-heading" class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5V19H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M16 8h2.5A1.5 1.5 0 0 1 20 9.5v8A1.5 1.5 0 0 1 18.5 19H16"/><path d="M7 8h6M7 12h6M7 16h4"/></svg>
+          News
+        </h2>
+        <div id="news-list" class="news-list"></div>
+      </section>
+
+      <section class="section" aria-labelledby="pubs-heading">
+        <h2 id="pubs-heading" class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/></svg>
+          Publications
+        </h2>
+        <div id="pubs-list" class="pubs-list"></div>
+      </section>
+
+      <section class="section" aria-labelledby="edu-heading">
+        <h2 id="edu-heading" class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V17c0 .8 2.7 2.5 6 2.5s6-1.7 6-2.5v-4.5"/><path d="M22 10v6"/></svg>
+          Education
+        </h2>
+        <div id="edu-list" class="edu-list"></div>
+      </section>
+
+      <footer id="footer" class="footer"></footer>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

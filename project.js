@@ -1,9 +1,10 @@
 /* =============================================================================
    Renders a single project page from the "projects" list in data.js.
 
-   Which project to show comes from the URL, e.g.
+   Pretty URLs (preferred):
+      /ohmni/   or   /ohmni
+   Legacy fallback:
       project.html?p=ohmni
-   matches the project whose "slug" is "ohmni".
 
    You normally don't need to touch this file — edit data.js instead.
    ============================================================================ */
@@ -27,14 +28,40 @@
       .join("/");
   }
 
+  // Site-root URL so media/PDFs work from both / and /ohmni/.
+  function siteUrl(path) {
+    if (!path) return "";
+    if (/^(https?:|mailto:|data:|#)/i.test(path)) return path;
+    var raw = String(path).replace(/^\//, "");
+    try {
+      raw = decodeURIComponent(raw);
+    } catch (e) { /* keep raw */ }
+    return "/" + escPath(raw);
+  }
+
+  function pathSlug() {
+    var parts = window.location.pathname
+      .replace(/\\/g, "/")
+      .replace(/\/index\.html$/i, "")
+      .replace(/\/+$/, "")
+      .split("/")
+      .filter(Boolean);
+    if (!parts.length) return "";
+    var last = parts[parts.length - 1];
+    if (/\.html$/i.test(last)) return "";
+    return last;
+  }
+
   function currentSlug() {
     var match = /[?&]p=([^&]+)/.exec(window.location.search);
-    if (!match) return "";
-    try {
-      return decodeURIComponent(match[1]);
-    } catch (e) {
-      return match[1];
+    if (match) {
+      try {
+        return decodeURIComponent(match[1]);
+      } catch (e) {
+        return match[1];
+      }
     }
+    return pathSlug();
   }
 
   function findProject(projects, slug) {
@@ -61,9 +88,9 @@
     return (
       '<div class="project-media">' +
       '<video class="project-video" controls autoplay muted loop playsinline webkit-playsinline preload="auto"' +
-      (poster ? ' poster="' + esc(poster) + '"' : "") +
+      (poster ? ' poster="' + esc(siteUrl(poster)) + '"' : "") +
       ">" +
-      '<source src="' + esc(escPath(src)) + '" type="' + videoMime(src) + '" />' +
+      '<source src="' + esc(siteUrl(src)) + '" type="' + videoMime(src) + '" />' +
       "Your browser does not support the video tag." +
       "</video>" +
       "</div>"
@@ -81,7 +108,6 @@
       media =
         '<div class="project-media-stack">' +
         videos.map(function (src, i) {
-          // Only the first clip gets an optional poster image.
           return renderVideo(src, i === 0 ? p.image : "");
         }).join("") +
         "</div>";
@@ -89,7 +115,7 @@
       media =
         '<div class="project-media-stack">' +
         '<div class="project-media">' +
-        '<img class="project-cover" src="' + esc(escPath(p.image)) + '" alt="' + esc(p.imageAlt || p.title) + '" />' +
+        '<img class="project-cover" src="' + esc(siteUrl(p.image)) + '" alt="' + esc(p.imageAlt || p.title) + '" />' +
         "</div></div>";
     }
 
@@ -100,8 +126,9 @@
     var links = (p.links || [])
       .map(function (l) {
         var external = /^https?:/i.test(l.href);
+        var href = external ? l.href : siteUrl(l.href);
         var attrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
-        return '<a class="pub-link" href="' + esc(l.href) + '"' + attrs + ">" + esc(l.label) + "</a>";
+        return '<a class="pub-link" href="' + esc(href) + '"' + attrs + ">" + esc(l.label) + "</a>";
       })
       .join("");
 
@@ -120,13 +147,17 @@
     );
   }
 
+  function homeHref() {
+    return "/";
+  }
+
   function renderNotFound() {
     return (
       '<section class="section project-page">' +
       '<div class="project-missing">' +
       "<h1>Project not found</h1>" +
       "<p>That project link doesn’t match anything on this site. It may have been renamed or removed.</p>" +
-      '<a class="pub-link" href="index.html">Go to the home page</a>' +
+      '<a class="pub-link" href="' + homeHref() + '">Go to the home page</a>' +
       "</div>" +
       "</section>"
     );
@@ -136,8 +167,6 @@
     var videos = root.querySelectorAll("video.project-video");
     for (var i = 0; i < videos.length; i++) {
       var video = videos[i];
-      // Browsers can ignore the autoplay attribute on dynamically inserted video;
-      // muted + play() is the reliable path, and controls stay available to unmute.
       video.muted = true;
       var playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
@@ -146,7 +175,25 @@
     }
   }
 
+  function maybeRedirectLegacy() {
+    // project.html?p=ohmni  →  /ohmni/
+    if (!/project\.html$/i.test(window.location.pathname)) return false;
+    var match = /[?&]p=([^&]+)/.exec(window.location.search);
+    if (!match) return false;
+    var slug;
+    try {
+      slug = decodeURIComponent(match[1]);
+    } catch (e) {
+      slug = match[1];
+    }
+    if (!slug) return false;
+    window.location.replace("/" + encodeURIComponent(slug) + "/");
+    return true;
+  }
+
   function render() {
+    if (maybeRedirectLegacy()) return;
+
     var root = document.getElementById("project-root");
     if (!root) return;
 
@@ -158,6 +205,9 @@
     var d = SITE_DATA;
     var project = findProject(d.projects || [], currentSlug());
     var owner = (d.footer && d.footer.name) || (d.intro && d.intro.name) || "";
+
+    var back = document.querySelector(".back-link");
+    if (back) back.setAttribute("href", homeHref());
 
     if (project) {
       root.innerHTML = renderProject(project);

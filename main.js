@@ -137,7 +137,7 @@
       $("projects-list").innerHTML = d.projects
         .map(function (p) {
           return (
-            '<a class="project-item" href="project.html?p=' + encodeURIComponent(p.slug) + '">' +
+            '<a class="project-item" href="' + encodeURIComponent(p.slug) + '/">' +
             '<span class="project-head">' +
             '<span class="project-title">' + esc(p.title) + "</span>" +
             '<span class="project-year">' + esc(p.year) + "</span>" +

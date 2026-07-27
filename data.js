@@ -114,8 +114,8 @@ const SITE_DATA = {
      PROJECTS  (shown in the order listed below)
 
      Each project gets its own page on your site, opened at:
-        project.html?p=THE-SLUG
-     You do NOT need to create any new files — just add a block here.
+        /THE-SLUG   (e.g. kristiandavid.me/ohmni)
+     Also keep a matching THE-SLUG/index.html page (copy an existing project folder).
 
      - "slug":     the short id used in the link. Lowercase, dashes, no spaces.
      - "tagline":  the one-line summary shown on the home page.
@@ -129,7 +129,23 @@ const SITE_DATA = {
      - "links":    optional buttons (Paper, Video, Code...). Use [] for none.
      --------------------------------------------------------------------------- */
   projects: [
-    {
+{
+      slug: "ai-furby",
+      title: "AI Furby Chatbot",
+      year: "2025",
+      tagline: "A hacked Furby that listens, responds through ChatGPT, and moves its mouth in sync with synthesized speech.",
+      tags: ["Hardware", "Arduino", "ChatGPT", "Voice UI"],
+      image: "",
+      imageAlt: "",
+      video: "assets/Furby/IMG_0097.mp4",
+      body: [
+        "I modified a Furby by connecting its original motor and sensors to an Arduino, then expanded the hardware and software beyond the original build with a custom Python-based conversation system.",
+        "Because the Furby has no usable onboard microphone, I added a separate mic module to capture the user’s voice. That audio runs through OpenAI Whispher speech recognition then fed through ChatGPT. The generated reply is spoken aloud while the Furby’s mouth moves in sync.",
+        "This was developed as an internal R&D project during my work at Tinker Studios."
+      ],
+      links: []
+    },
+{
       slug: "ohmni",
       title: "OHMNI",
       year: "2025",
@@ -149,26 +165,7 @@ const SITE_DATA = {
         { label: "DOI", href: "https://dl.acm.org/doi/10.1145/3772363.3798401" }
       ]
     },
-    {
-      slug: "xr-hand-keyboard",
-      title: "XR Hand Keyboard",
-      year: "2026",
-      tagline: "An on-hand text/numerical input technique for VR. It uses thumb-typing on a curled index finger, like a phone, but on your own hand.",
-      tags: ["VR", "Hand Tracking", "Text Entry", "MediaPipe"],
-      image: "",
-      imageAlt: "",
-      video: [
-        "assets/Text Input/OSpGNpDG.mp4",
-        "assets/Text Input/_gcGq3HE.mp4"
-      ],
-      body: [
-        "This project is an on-hand–anchored text/numerical input technique for VR. Instead of poking a floating keypad in mid-air, you type with your thumb on your own tracked hand by using a curled index finger as the surface, in the same spirit as smartphone thumb typing.",
-        "To get more reliable hand detection than the Meta Quest 3’s built-in tracking, I integrated MediaPipe Hands as a fully on-device computer-vision pipeline and built the interaction in Unity. The prototype was iterated with a formal HCI evaluation and publication in mind.",
-        "No formal user study has been conducted yet. For now this remains a working prototype that demonstrates the interaction technique."
-      ],
-      links: []
-    },
-    {
+{
       slug: "affective-pseudo-haptics",
       title: "Affective Pseudo-Haptics",
       year: "2026",
@@ -188,23 +185,26 @@ const SITE_DATA = {
         { label: "DOI", href: "https://dl.acm.org/doi/10.1145/3761667.3761952" }
       ]
     },
-    {
-      slug: "ai-furby",
-      title: "AI Furby Chatbot",
-      year: "2025",
-      tagline: "A hacked Furby that listens, responds through ChatGPT, and moves its mouth in sync with synthesized speech.",
-      tags: ["Hardware", "Arduino", "ChatGPT", "Voice UI"],
+{
+      slug: "xr-hand-keyboard",
+      title: "XR Hand Keyboard",
+      year: "2026",
+      tagline: "An on-hand text/numerical input technique for VR. It uses thumb-typing on a curled index finger, like a phone, but on your own hand.",
+      tags: ["VR", "Hand Tracking", "Text Entry", "MediaPipe"],
       image: "",
       imageAlt: "",
-      video: "assets/Furby/IMG_0097.mp4",
+      video: [
+        "assets/Text Input/OSpGNpDG.mp4",
+        "assets/Text Input/_gcGq3HE.mp4"
+      ],
       body: [
-        "I modified a Furby by connecting its original motor and sensors to an Arduino, then expanded the hardware and software beyond the original build with a custom Python-based conversation system.",
-        "Because the Furby has no usable onboard microphone, I added a separate mic module to capture the user’s voice. That audio runs through OpenAI Whispher speech recognition then fed through ChatGPT. The generated reply is spoken aloud while the Furby’s mouth moves in sync.",
-        "This was developed as an internal R&D project during my work at Tinker Studios."
+        "This project is an on-hand–anchored text/numerical input technique for VR. Instead of poking a floating keypad in mid-air, you type with your thumb on your own tracked hand by using a curled index finger as the surface, in the same spirit as smartphone thumb typing.",
+        "To get more reliable hand detection than the Meta Quest 3’s built-in tracking, I integrated MediaPipe Hands as a fully on-device computer-vision pipeline and built the interaction in Unity. The prototype was iterated with a formal HCI evaluation and publication in mind.",
+        "No formal user study has been conducted yet. For now this remains a working prototype that demonstrates the interaction technique."
       ],
       links: []
     },
-    {
+{
       slug: "overgrowth",
       title: "Overgrowth",
       year: "2026",

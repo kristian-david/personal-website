@@ -27,6 +27,9 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 19"/></svg>'
   };
 
+  var ARROW =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg>';
+
   var $ = function (id) { return document.getElementById(id); };
 
   function render() {
@@ -124,6 +127,24 @@
             (links ? '<div class="pub-links">' + links + "</div>" : "") +
             "</div>" +
             "</article>"
+          );
+        })
+        .join("");
+    }
+
+    /* ---- Projects ---- */
+    if ($("projects-list") && d.projects) {
+      $("projects-list").innerHTML = d.projects
+        .map(function (p) {
+          return (
+            '<a class="project-item" href="project.html?p=' + encodeURIComponent(p.slug) + '">' +
+            '<span class="project-head">' +
+            '<span class="project-title">' + esc(p.title) + "</span>" +
+            '<span class="project-year">' + esc(p.year) + "</span>" +
+            "</span>" +
+            '<span class="project-desc">' + esc(p.tagline) + "</span>" +
+            '<span class="project-more">View project' + ARROW + "</span>" +
+            "</a>"
           );
         })
         .join("");

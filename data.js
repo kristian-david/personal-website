@@ -3,7 +3,7 @@
    -----------------------------------------------------------------------------
    This is the ONLY file you normally need to edit.
    Everything on the page (name, photo, links, bio, news, publications,
-   education) is generated from the object below.
+   projects, education) is generated from the object below.
 
    HOW TO EDIT:
    - Change the text inside the quotes " ".
@@ -28,7 +28,7 @@ const SITE_DATA = {
     links: [
       { type: "email",    label: "kpdavid02@gmail.com",    href: "kpdavid02@gmail.com" },
       { type: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/kristiandvd/" },
-      { type: "cv",       label: "CV",       href: "assets/cv.pdf" }
+      { type: "cv",       label: "CV",       href: "assets/KPPDAVID-CV.pdf" }
     ]
   },
 
@@ -107,6 +107,116 @@ const SITE_DATA = {
         { label: "PDF", href: "assets/SIGGRAPH%20Asia%2025%20XR.pdf" },
         { label: "DOI", href: "https://dl.acm.org/doi/10.1145/3772363.3798401" }
       ]
+    }
+  ],
+
+  /* ---------------------------------------------------------------------------
+     PROJECTS  (shown in the order listed below)
+
+     Each project gets its own page on your site, opened at:
+        project.html?p=THE-SLUG
+     You do NOT need to create any new files — just add a block here.
+
+     - "slug":     the short id used in the link. Lowercase, dashes, no spaces.
+     - "tagline":  the one-line summary shown on the home page.
+     - "body":     the longer write-up on the project's own page.
+                   Each string becomes its own paragraph.
+     - "tags":     optional small labels. Use [] for none.
+     - "image":    optional cover image, e.g. "assets/ohmni.jpg". "" for none.
+     - "video":    optional video path, or a list of paths for multiple clips.
+                   e.g. "assets/OHMNI/demo.mp4"  or  ["assets/a.mp4", "assets/b.mp4"]
+                   "" or [] for none. Plays auto, looping, muted, with controls.
+     - "links":    optional buttons (Paper, Video, Code...). Use [] for none.
+     --------------------------------------------------------------------------- */
+  projects: [
+    {
+      slug: "ohmni",
+      title: "OHMNI",
+      year: "2025",
+      tagline: "A mixed-reality circuit sandbox for building and testing electronics in spatial 3D.",
+      tags: ["Mixed Reality", "Hand Tracking", "Electronics Education"],
+      image: "",
+      imageAlt: "",
+      video: "assets/OHMNI/1081-UIST_30s_Preview.mp4",
+      body: [
+        "OHMNI is a mixed-reality circuit sandbox for the Meta Quest 3 that lets you build and test electronics directly in spatial 3D. Components are placed, wired, and rearranged with your hands, so a circuit becomes something you assemble in the space around you rather than on a flat schematic. It uses real-time SPICE simulation updating as the circuit changes.",
+        "Performance benchmarks — baseline XR comparisons, a GPU stress test, GPU vs. CPU load isolation, and a 30-minute stability run — showed OHMNI holding 72 fps under moderate load with stable long-session behavior.",
+        "In a within-subjects study with 20 engineering students, we compared OHMNI to Tinkercad. Overall, OHMNI took longer on task (346 s vs. 216 s) and scored lower on SUS (62.8 vs. 73.8), but 30% of participants were faster in XR and still rated usability as “Good” (73.8). People praised the clearer spatial sense of the circuit; the main complaints were hand-tracking precision and how discoverable the UI felt.",
+        "Together, the study and the benchmarks frame OHMNI as a workable standalone XR circuit prototyping tool. It was my undergraduate thesis at UPLB and was presented in the demo track of UIST 2025 and published in the XR track of SIGGRAPH Asia 2025."
+      ],
+      links: [
+        { label: "Paper (PDF)", href: "assets/SIGGRAPH%20Asia%2025%20XR.pdf" },
+        { label: "DOI", href: "https://dl.acm.org/doi/10.1145/3772363.3798401" }
+      ]
+    },
+    {
+      slug: "xr-hand-keyboard",
+      title: "XR Hand Keyboard",
+      year: "2026",
+      tagline: "An on-hand text/numerical input technique for VR. It uses thumb-typing on a curled index finger, like a phone, but on your own hand.",
+      tags: ["VR", "Hand Tracking", "Text Entry", "MediaPipe"],
+      image: "",
+      imageAlt: "",
+      video: [
+        "assets/Text Input/OSpGNpDG.mp4",
+        "assets/Text Input/_gcGq3HE.mp4"
+      ],
+      body: [
+        "This project is an on-hand–anchored text/numerical input technique for VR. Instead of poking a floating keypad in mid-air, you type with your thumb on your own tracked hand by using a curled index finger as the surface, in the same spirit as smartphone thumb typing.",
+        "To get more reliable hand detection than the Meta Quest 3’s built-in tracking, I integrated MediaPipe Hands as a fully on-device computer-vision pipeline and built the interaction in Unity. The prototype was iterated with a formal HCI evaluation and publication in mind.",
+        "No formal user study has been conducted yet. For now this remains a working prototype that demonstrates the interaction technique."
+      ],
+      links: []
+    },
+    {
+      slug: "affective-pseudo-haptics",
+      title: "Affective Pseudo-Haptics",
+      year: "2026",
+      tagline: "A study on how visual and audio cues on the embodied hand can modulate emotions rather than physical touch.",
+      tags: ["Pseudo-Haptics", "Affective Computing", "Hand-Tracked XR"],
+      image: "",
+      imageAlt: "",
+      video: "assets/Affective Pseudohaptics/chi poster(1).mp4",
+      body: [
+        "Hand-tracked XR is completely free of the controller, and with it gone is the tactile feedback that controllers usually provide. Instead of treating that only as a missing sensation, this project asked whether pseudo-haptic cues on an embodied virtual hand work more like tactile substitutes or like affect substitutes that change how an interaction feels.",
+        "We built a mixed-reality prototype that keeps the contacted surface visually neutral and renders the cues on the hand itself: motion modulation for texture, a color glow, and sound tied to movement. In a within-subjects study with 12 participants, each person experienced 12 conditions spanning four effects across audio-only, visual-only, and combined modalities, then reported subjective affect and cognitive demand.",
+        "Participants rarely described lasting tactile or thermal sensations. Affect, however, moved in a consistent pattern: rough–hot cues lowered valence and raised arousal, while smooth–cold cues felt calmer and more pleasant. The takeaway is that pseudo-haptics in controller-free XR may be more useful as an affective feedback channel than as a direct stand-in for physical touch.",
+        "This work was accepted to the Poster Track of ACM CHI 2026."
+      ],
+      links: [
+        { label: "Poster (PDF)", href: "assets/CHI%2026%20Poster.pdf" },
+        { label: "DOI", href: "https://dl.acm.org/doi/10.1145/3761667.3761952" }
+      ]
+    },
+    {
+      slug: "ai-furby",
+      title: "AI Furby Chatbot",
+      year: "2025",
+      tagline: "A hacked Furby that listens, responds through ChatGPT, and moves its mouth in sync with synthesized speech.",
+      tags: ["Hardware", "Arduino", "ChatGPT", "Voice UI"],
+      image: "",
+      imageAlt: "",
+      video: "assets/Furby/IMG_0097.mp4",
+      body: [
+        "I modified a Furby by connecting its original motor and sensors to an Arduino, then expanded the hardware and software beyond the original build with a custom Python-based conversation system.",
+        "Because the Furby has no usable onboard microphone, I added a separate mic module to capture the user’s voice. That audio runs through OpenAI Whispher speech recognition then fed through ChatGPT. The generated reply is spoken aloud while the Furby’s mouth moves in sync.",
+        "This was developed as an internal R&D project during my work at Tinker Studios."
+      ],
+      links: []
+    },
+    {
+      slug: "overgrowth",
+      title: "Overgrowth",
+      year: "2026",
+      tagline: "A Unity mobile ecosystem game with autonomous creatures, built on DOTS ECS and can run on non high-end phones.",
+      tags: ["Unity", "DOTS ECS", "Mobile Game", "Simulation"],
+      image: "",
+      imageAlt: "",
+      body: [
+        "Overgrowth is a mobile ecosystem game built in Unity. Players watch and manage a living world of autonomous creatures that feed, reproduce, age, and act according to their own behaviors. Under the hood, those systems run on DOTS ECS so the simulation can scale well beyond a handful of agents.",
+        "I optimized animation, physics, IK, ragdolls, and the core simulation for low-end hardware. The game holds roughly 30 FPS with over 100 active creatures on a Tecno Spark Slim budget phone, and about 30 FPS with 50 creatures on a low-end RK3566 device."
+      ],
+      links: []
     }
   ],
 

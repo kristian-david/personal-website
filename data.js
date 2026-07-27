@@ -28,7 +28,7 @@ const SITE_DATA = {
     links: [
       { type: "email",    label: "kpdavid02@gmail.com",    href: "kpdavid02@gmail.com" },
       { type: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/kristiandvd/" },
-      { type: "cv",       label: "CV",       href: "assets/KPPDAVID-CV.pdf" }
+      { type: "cv",       label: "CV",       href: "assets/cv.pdf" }
     ]
   },
 

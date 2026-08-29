@@ -455,6 +455,9 @@ body {
   grid-template-columns: minmax(0, 780px);
   justify-content: center;
 }
+.layout--single:has(.project-screenshots) {
+  grid-template-columns: minmax(0, 920px);
+}
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -541,6 +544,45 @@ body {
   border-radius: 14px;
   background: #0e1116;
 }
+
+/* Side-by-side vertical screenshots (liquid-glass frames). */
+.project-screenshots {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+  align-items: start;
+}
+.project-screenshot {
+  margin: 0;
+  padding: 4px;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.24)),
+    rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.72) inset,
+    0 6px 18px rgba(30, 40, 60, 0.08);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+.project-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 14px rgba(30, 40, 60, 0.10);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .project-screenshot { background: rgba(255, 255, 255, 0.94); }
+}
+
 .project-body { margin-top: 18px; }
 .project-body p { margin: 0 0 13px; color: var(--text-soft); font-size: 1.01rem; }
 .project-body p:last-child { margin-bottom: 0; }
@@ -620,6 +662,7 @@ body {
   .profile-link { padding: 9px 10px; font-size: 0.85rem; gap: 8px; }
   .pub-item { grid-template-columns: 1fr; gap: 4px; }
   .pub-year { padding-top: 0; }
+  .project-screenshots { grid-template-columns: 1fr; }
 }
 
 /* Respect users who prefer reduced motion */

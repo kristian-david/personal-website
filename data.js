@@ -123,6 +123,9 @@ const SITE_DATA = {
                    Each string becomes its own paragraph.
      - "tags":     optional small labels. Use [] for none.
      - "image":    optional cover image, e.g. "assets/ohmni.jpg". "" for none.
+     - "screenshots": optional list of images shown side by side on the project page.
+                   e.g. ["assets/a.jpg", "assets/b.jpg"]
+                   or [{ "src": "assets/a.jpg", "alt": "..." }, ...]
      - "video":    optional video path, or a list of paths for multiple clips.
                    e.g. "assets/OHMNI/demo.mp4"  or  ["assets/a.mp4", "assets/b.mp4"]
                    "" or [] for none. Plays auto, looping, muted, with controls.
@@ -212,9 +215,30 @@ const SITE_DATA = {
       tags: ["Unity", "DOTS ECS", "Mobile Game", "Simulation"],
       image: "",
       imageAlt: "",
+      video: "assets/Overgrowth/Trailer Draft1.mp4",
       body: [
         "Overgrowth is a mobile ecosystem game built in Unity. Players watch and manage a living world of autonomous creatures that feed, reproduce, age, and act according to their own behaviors. Under the hood, those systems run on DOTS ECS so the simulation can scale well beyond a handful of agents.",
         "I optimized animation, physics, IK, ragdolls, and the core simulation for low-end hardware. The game holds roughly 30 FPS with over 100 active creatures on a Tecno Spark Slim budget phone, and about 30 FPS with 50 creatures on a low-end RK3566 device."
+      ],
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.coldrice.overgrowth&pcampaignid=web_share" }
+      ]
+    },
+    {
+      slug: "arigato",
+      title: "ARigato",
+      year: "2026",
+      tagline: "A mobile AR language assistant that combines OCR, object recognition, spatial tracking, and AI-generated context-aware phrases for navigating Japanese environments.",
+      tags: ["Unity", "AR Foundation", "ARCore", "Computer Vision", "LLM"],
+      image: "",
+      imageAlt: "",
+      screenshots: [
+        { src: "assets/ARigato/A.jpg", alt: "ARigato OCR and translation over the camera view" },
+        { src: "assets/ARigato/b.jpg", alt: "ARigato object labels and context-aware phrases in AR" }
+      ],
+      body: [
+        "ARigato is an Android AR language app built in Unity. It can recognize Japanese text, translate it directly over the camera view, detect physical objects, and attach persistent labels to them in 3D space. The app also combines OCR, selected objects, spatial relationships, and optional user intent to generate short phrases relevant to the current situation, then displays them in Japanese, romaji, and English.",
+        "Most perception runs locally on-device using ML Kit and YOLO, while ARCore handles spatial tracking and anchors. The project was designed and tested on a Tecno Spark Slim budget phone."
       ],
       links: []
     }

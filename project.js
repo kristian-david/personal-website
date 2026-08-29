@@ -97,27 +97,62 @@
     );
   }
 
+  function screenshotList(p) {
+    if (!p || p.screenshots == null || p.screenshots === "") return [];
+    var list = Array.isArray(p.screenshots) ? p.screenshots : [p.screenshots];
+    return list
+      .map(function (item) {
+        if (typeof item === "string") return { src: item, alt: "" };
+        return { src: item.src || "", alt: item.alt || "" };
+      })
+      .filter(function (item) { return item.src; });
+  }
+
+  function renderScreenshot(src, alt, title) {
+    return (
+      '<figure class="project-screenshot">' +
+      '<img src="' + esc(siteUrl(src)) + '" alt="' + esc(alt || title + " screenshot") + '" loading="lazy" />' +
+      "</figure>"
+    );
+  }
+
   function renderProject(p) {
     var tags = (p.tags || [])
       .map(function (t) { return '<span class="project-tag">' + esc(t) + "</span>"; })
       .join("");
 
     var videos = videoList(p);
-    var media = "";
+    var screenshots = screenshotList(p);
+    var mediaParts = [];
+
     if (videos.length) {
-      media =
+      mediaParts.push(
         '<div class="project-media-stack">' +
         videos.map(function (src, i) {
           return renderVideo(src, i === 0 ? p.image : "");
         }).join("") +
-        "</div>";
-    } else if (p.image) {
-      media =
+        "</div>"
+      );
+    }
+
+    if (screenshots.length) {
+      mediaParts.push(
+        '<div class="project-screenshots">' +
+        screenshots.map(function (s) {
+          return renderScreenshot(s.src, s.alt, p.title);
+        }).join("") +
+        "</div>"
+      );
+    } else if (!videos.length && p.image) {
+      mediaParts.push(
         '<div class="project-media-stack">' +
         '<div class="project-media">' +
         '<img class="project-cover" src="' + esc(siteUrl(p.image)) + '" alt="' + esc(p.imageAlt || p.title) + '" />' +
-        "</div></div>";
+        "</div></div>"
+      );
     }
+
+    var media = mediaParts.join("");
 
     var body = (p.body || [])
       .map(function (para) { return "<p>" + esc(para) + "</p>"; })

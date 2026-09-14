@@ -84,10 +84,12 @@
     return "video/mp4";
   }
 
-  function renderVideo(src, poster) {
+  function renderVideo(src, poster, portrait) {
+    var mediaClass = "project-media" + (portrait ? " project-media--portrait" : "");
+    var videoClass = "project-video" + (portrait ? " project-video--portrait" : "");
     return (
-      '<div class="project-media">' +
-      '<video class="project-video" controls autoplay muted loop playsinline webkit-playsinline preload="auto"' +
+      '<div class="' + mediaClass + '">' +
+      '<video class="' + videoClass + '" controls autoplay muted loop playsinline webkit-playsinline preload="auto"' +
       (poster ? ' poster="' + esc(siteUrl(poster)) + '"' : "") +
       ">" +
       '<source src="' + esc(siteUrl(src)) + '" type="' + videoMime(src) + '" />' +
@@ -129,7 +131,7 @@
       mediaParts.push(
         '<div class="project-media-stack">' +
         videos.map(function (src, i) {
-          return renderVideo(src, i === 0 ? p.image : "");
+          return renderVideo(src, i === 0 ? p.image : "", !!p.videoPortrait);
         }).join("") +
         "</div>"
       );
@@ -167,6 +169,21 @@
       })
       .join("");
 
+    var bodyBlock = body ? '<div class="project-body">' + body + "</div>" : "";
+    var linksBlock = links ? '<div class="project-page-links">' + links + "</div>" : "";
+
+    // Portrait phone videos sit beside the write-up to save vertical space.
+    var main;
+    if (p.videoPortrait && videos.length && (body || links)) {
+      main =
+        '<div class="project-split">' +
+        '<div class="project-split-copy">' + bodyBlock + linksBlock + "</div>" +
+        '<div class="project-split-media">' + media + "</div>" +
+        "</div>";
+    } else {
+      main = media + bodyBlock + linksBlock;
+    }
+
     return (
       '<section class="section project-page">' +
       '<header class="project-hero">' +
@@ -175,9 +192,7 @@
       (p.tagline ? '<p class="project-page-tagline">' + esc(p.tagline) + "</p>" : "") +
       (tags ? '<div class="project-tags">' + tags + "</div>" : "") +
       "</header>" +
-      media +
-      (body ? '<div class="project-body">' + body + "</div>" : "") +
-      (links ? '<div class="project-page-links">' + links + "</div>" : "") +
+      main +
       "</section>"
     );
   }

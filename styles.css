@@ -455,7 +455,8 @@ body {
   grid-template-columns: minmax(0, 780px);
   justify-content: center;
 }
-.layout--single:has(.project-screenshots) {
+.layout--single:has(.project-screenshots),
+.layout--single:has(.project-split) {
   grid-template-columns: minmax(0, 920px);
 }
 .back-link {
@@ -545,6 +546,20 @@ body {
   background: #0e1116;
 }
 
+/* Portrait phone videos: centered, fill height without side black bars. */
+.project-media--portrait {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+}
+.project-video--portrait {
+  width: auto;
+  max-width: min(100%, 380px);
+  max-height: min(78vh, 720px);
+  box-shadow: 0 6px 18px rgba(30, 40, 60, 0.08);
+}
+
 /* Side-by-side vertical screenshots (liquid-glass frames). */
 .project-screenshots {
   position: relative;
@@ -587,6 +602,34 @@ body {
 .project-body p { margin: 0 0 13px; color: var(--text-soft); font-size: 1.01rem; }
 .project-body p:last-child { margin-bottom: 0; }
 .project-page-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+
+/* Body left + portrait video right */
+.project-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: start;
+  margin-top: 18px;
+}
+.project-split-copy .project-body { margin-top: 0; }
+.project-split-media .project-media-stack { margin-top: 0; }
+.project-split-media .project-video--portrait {
+  max-width: min(100%, 300px);
+  max-height: min(72vh, 640px);
+}
+
+@media (max-width: 720px) {
+  .project-split {
+    grid-template-columns: 1fr;
+  }
+  .project-split-media {
+    order: -1;
+    justify-self: center;
+  }
+  .project-split-media .project-video--portrait {
+    max-width: min(100%, 340px);
+  }
+}
 
 .project-missing p { color: var(--text-soft); }
 .project-missing h1 {

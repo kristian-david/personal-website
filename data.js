@@ -225,6 +225,22 @@ const SITE_DATA = {
       ]
     },
     {
+      slug: "parapa",
+      title: "PARAPA - Mobile AR Robot Dog",
+      year: "2026",
+      tagline: "A mobile AR robot dog that explores how much of a physical companion pet can be recreated through an ordinary phone.",
+      tags: ["Unity", "AR Foundation", "Hand Tracking", "Robotics Simulation"],
+      image: "",
+      imageAlt: "",
+      video: "assets/PARAPA/PARAPA Prototype 1.mp4",
+      videoPortrait: true,
+      body: [
+        "PARAPA is a mobile AR robot-pet project inspired by Sony’s AIBO. Built in Unity with AR Foundation, it supports real-time bare-hand tracking(MediaPipe Hands) and gesture interaction, physics-based movement, simulated IMU sensing, and modular motor-to-joint mapping. Motors can be disconnected or mapped to the wrong joints, so locomotion and recovery fail physically rather than playing a “broken” animation. Users can also interact through proximity, gestures, and hand collisions, letting the virtual robot react directly to them.",
+        "The project is evolving toward a deeper modular robot simulation, reusing ideas from OHMNI. Planned work includes SpiceSharp-backed electrical simulation, replaceable parts including motors and sensors, offline voice interaction, persistent learned behavior that develops over repeated use, and an assembly experience where the robot starts as separate parts. A lightweight progression system may unlock new components without turning PARAPA into a conventional video-game, and a non-AR mode would keep the pet available when AR is inconvenient. The goal is to make PARAPA feel less like an AR demo and more like a virtual robot pet that can be understood, cared for, modified, and gradually bonded with."
+      ],
+      links: []
+    },
+    {
       slug: "arigato",
       title: "ARigato",
       year: "2026",
